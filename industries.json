@@ -1,0 +1,283 @@
+{
+ "estate": [
+  "Real estate",
+  "Alder & Stone",
+  "Featured homes",
+  "Find your next home.",
+  "Book a tour",
+  "Private viewings",
+  [
+   "Cedar House",
+   "4 beds · 3 baths"
+  ],
+  [
+   "Birch Loft",
+   "2 beds · 2 baths"
+  ],
+  "Tour time",
+  [
+   "Sat, 11 AM",
+   "Sun, 2 PM"
+  ],
+  "Tour requested",
+  "#e1c9a2"
+ ],
+ "food": [
+  "Cafés & restaurants",
+  "Roast & Rye",
+  "Fresh this morning",
+  "A better coffee break.",
+  "Order pickup",
+  "House favourites",
+  [
+   "Oat latte",
+   "$5.50"
+  ],
+  [
+   "Butter croissant",
+   "$4.25"
+  ],
+  "Pickup time",
+  [
+   "In 15 min",
+   "In 30 min"
+  ],
+  "Pickup confirmed",
+  "#ffc281"
+ ],
+ "retail": [
+  "Retail & online stores",
+  "Forma Supply",
+  "New arrivals",
+  "Meet the new collection.",
+  "Choose a pair",
+  "The latest drop",
+  [
+   "Cloud Runner",
+   "$119"
+  ],
+  [
+   "Pace Low",
+   "$98"
+  ],
+  "Shoe size",
+  [
+   "US 7",
+   "US 8",
+   "US 9",
+   "US 10"
+  ],
+  "Added to bag",
+  "#e4b6ff"
+ ],
+ "fitness": [
+  "Fitness & wellness",
+  "Forma Club",
+  "Studio classes",
+  "Make time to move.",
+  "Reserve a spot",
+  "Today’s sessions",
+  [
+   "Strength circuit",
+   "45 min"
+  ],
+  [
+   "Core & stretch",
+   "30 min"
+  ],
+  "Start time",
+  [
+   "4 PM",
+   "6 PM"
+  ],
+  "Spot reserved",
+  "#d0fa89"
+ ],
+ "beauty": [
+  "Salons & spas",
+  "Maison Iris",
+  "The salon",
+  "A moment for you.",
+  "Book a visit",
+  "Signature services",
+  [
+   "Cut & style",
+   "$65"
+  ],
+  [
+   "Blowout",
+   "$45"
+  ],
+  "Appointment",
+  [
+   "Fri, 3 PM",
+   "Sat, 9 AM"
+  ],
+  "Visit booked",
+  "#ffcfbf"
+ ],
+ "auto": [
+  "Automotive",
+  "Atlas Detail",
+  "Car care",
+  "A showroom finish.",
+  "Book service",
+  "Detail packages",
+  [
+   "Interior detail",
+   "$89"
+  ],
+  [
+   "Full detail",
+   "$179"
+  ],
+  "Drop-off",
+  [
+   "Tue, 8 AM",
+   "Wed, 1 PM"
+  ],
+  "Service booked",
+  "#9dd9ff"
+ ],
+ "services": [
+  "Home services",
+  "Oakline Works",
+  "Home improvements",
+  "Crafted for your space.",
+  "Get an estimate",
+  "Popular projects",
+  [
+   "Built-in storage",
+   "Custom fit"
+  ],
+  [
+   "Kitchen update",
+   "Cabinetry"
+  ],
+  "Site visit",
+  [
+   "Thu, 10 AM",
+   "Fri, 1 PM"
+  ],
+  "Estimate requested",
+  "#f7c685"
+ ],
+ "travel": [
+  "Travel & hospitality",
+  "Tide Villas",
+  "Island retreats",
+  "Wake up by the water.",
+  "Choose a stay",
+  "Island stays",
+  [
+   "Lagoon Villa",
+   "$340 / night"
+  ],
+  [
+   "Palm Suite",
+   "$220 / night"
+  ],
+  "Two-night stay",
+  [
+   "May 8–10",
+   "May 15–17"
+  ],
+  "Stay reserved",
+  "#83f6e2"
+ ],
+ "consult": [
+  "Professional services",
+  "Summit Advisory",
+  "Business consulting",
+  "Plan your next move.",
+  "Book a call",
+  "Meet an advisor",
+  [
+   "Strategy session",
+   "30 min"
+  ],
+  [
+   "Operations review",
+   "45 min"
+  ],
+  "Video call",
+  [
+   "Mon, 2 PM",
+   "Tue, 4 PM"
+  ],
+  "Call scheduled",
+  "#ccd8ff"
+ ],
+ "pizza": [
+  "Pizzerias",
+  "Forno Nove",
+  "Wood-fired pizza",
+  "Fresh from the oven.",
+  "Build a pizza",
+  "Pick a base",
+  [
+   "Classic crust",
+   "12″ · $16"
+  ],
+  [
+   "Thin crust",
+   "12″ · $15"
+  ],
+  "Toppings",
+  [
+   "Pepperoni",
+   "Basil & olive",
+   "Mushroom",
+   "The works"
+  ],
+  "Added to bag",
+  "#ffbc6a"
+ ],
+ "concert": [
+  "Live events",
+  "Echo Live",
+  "Tonight on stage",
+  "One night. Live.",
+  "Pick seats",
+  "Live sessions",
+  [
+   "Evening show",
+   "7 PM"
+  ],
+  [
+   "Late show",
+   "10 PM"
+  ],
+  "Ticket type",
+  [
+   "Floor",
+   "Balcony",
+   "VIP"
+  ],
+  "Seats reserved",
+  "#efadff"
+ ],
+ "winter": [
+  "Ski resorts",
+  "Alpine House",
+  "Mountain escapes",
+  "Your chalet awaits.",
+  "Book a chalet",
+  "Chalet stays",
+  [
+   "Cedar Ridge",
+   "$320 / night"
+  ],
+  [
+   "Pine Loft",
+   "$240 / night"
+  ],
+  "Two-night stay",
+  [
+   "Feb 11–13",
+   "Mar 6–8"
+  ],
+  "Chalet reserved",
+  "#b4dcff"
+ ]
+}

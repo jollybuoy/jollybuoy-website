@@ -1,0 +1,8 @@
+const fs=require('node:fs')
+const {execFileSync}=require('node:child_process')
+fs.mkdirSync('dist', {recursive: true})
+execFileSync('tar', ['-xzf', 'website-media.tar.gz', '-C', 'dist'])
+fs.writeFileSync('dist/assistant-status.json', JSON.stringify({enabled:false}))
+require('./build.cjs')
+fs.writeFileSync('dist/style.css',['style.css','guide-visual.css','exhibit.css','discover.css','operations.css','quote.css'].map(p=>fs.readFileSync(p,'utf8')).join('\n'))
+execFileSync(process.env.ESBUILD_BINARY_PATH||'esbuild',['main.js','--bundle','--format=iife','--global-name=JB3D','--target=es2021','--minify','--legal-comments=inline','--outfile=dist/app.js'],{stdio:'inherit'})

@@ -1,0 +1,54 @@
+{
+  "app": [
+    [
+      "Starter",
+      25,
+      "A digital business card",
+      "Installable web app",
+      "Up to 10 items or services",
+      "One revision, no database"
+    ],
+    [
+      "Business",
+      149,
+      "Collect customer requests",
+      "Everything in Starter",
+      "Enquiry form and database",
+      "View requests in one inbox"
+    ],
+    [
+      "Premium",
+      299,
+      "Take orders or bookings",
+      "Everything in Business",
+      "One ordering or booking flow",
+      "Manage requests and status"
+    ]
+  ],
+  "website": [
+    [
+      "Landing page",
+      99,
+      "Launch a single offer",
+      "One page, up to 5 sections",
+      "Click to call or email",
+      "One round of edits"
+    ],
+    [
+      "Business",
+      249,
+      "Show your range of services",
+      "Up to five pages",
+      "Enquiry form and gallery",
+      "Page titles and descriptions"
+    ],
+    [
+      "Booking or shop",
+      499,
+      "Sell or book online",
+      "Up to five core pages",
+      "Connect one booking or shop tool",
+      "Setup for up to 10 items"
+    ]
+  ]
+}

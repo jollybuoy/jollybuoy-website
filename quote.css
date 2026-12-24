@@ -1,0 +1,14 @@
+#enquiry .brief{min-width:0}
+#enquiry .form-note a{margin-inline-start:.25em}
+.quote-review .quote-intro{line-height:1.45;margin-top:14px}
+.quote-review textarea{min-height:10rem;max-height:44svh}
+.quote-actions,.quote-alternate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.quote-actions:not(:empty){margin-top:20px}
+.quote-actions .edit{margin:0}
+.quote-alternate{padding-top:16px;margin-top:20px;border-top:1px solid var(--line)}
+.quote-alternate .under,.quote-actions .under{min-height:36px;display:inline-flex;align-items:center}
+.quote-review .quote-update{font-size:16px;line-height:1.45;color:#96e6ff}
+.quote-review .quote-update.error{color:#ffc6a7}
+.quote-review p:empty{margin:0}
+.quote-review button:disabled{cursor:wait;opacity:.72;transform:none}
+@media(max-width:540px){.quote-actions .btn{width:100%;white-space:normal}}
