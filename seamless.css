@@ -1,0 +1,51 @@
+/* Homepage only. The light belongs to the full-width stage, independently of
+   the device opacity. This avoids a dark plate during cross-fades. */
+body[data-page=home] .opening {
+  background:var(--bg);
+}
+body[data-page=home] .opening .lights {
+  inset:0 0 auto;
+  height:calc(var(--area) + 36px);
+  color:rgb(var(--light));
+  transition:color 1.1s cubic-bezier(.22,.61,.36,1);
+}
+body[data-page=home] .opening .lights:before {
+  inset:0;
+  background:radial-gradient(ellipse 62% 50% at 50% 50%,currentColor 0%,transparent 100%);
+  opacity:.153;
+}
+body[data-page=home] .opening .lights:after {
+  inset:0;
+  background:radial-gradient(ellipse 52% 19% at 50% 76%,currentColor 0%,transparent 100%);
+  opacity:.082;
+  filter:none;
+}
+body[data-page=home] .portal[data-device] .outer {mix-blend-mode:normal}
+body[data-page=home] .portal[data-device=phone] {mix-blend-mode:screen}
+body[data-page=home] .portal[data-device=phone] .inside {
+  background:transparent;
+  --shape:PHONE_MASK;
+}
+body[data-page=home] .portal[data-device=phone] .inside:before {content:none}
+body[data-page=home] .portal[data-device=laptop] .frame-metal {--shape:LAPTOP_MASK}
+body[data-page=home] .portal[data-device=phone] .inside,
+body[data-page=home] .portal[data-device=laptop] .frame-metal {
+  -webkit-mask:var(--shape) center / 100% 100% no-repeat;
+  mask:var(--shape) center / 100% 100% no-repeat;
+  -webkit-mask-composite:source-over;
+  mask-composite:add;
+}
+body[data-page=home] .portal[data-device=laptop] .outer:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse 45% 9% at 50% 90%,#000b,transparent 100%);
+}
+@media (max-width:720px) {
+  body[data-page=home] .opening .lights:before {background-size:100% 100%;opacity:.123}
+  body[data-page=home] .opening .lights:after {opacity:.055}
+}
+@media (prefers-reduced-motion:reduce) {
+  body[data-page=home] .opening .lights {transition:none}
+}
