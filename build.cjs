@@ -94,7 +94,7 @@ function prices(defaultPlan=''){
  return `<section class="wrap prices" id="plans"><div class="headline"><div>${eyebrow('One-time build fees · CAD')}<h2>${defaultPlan==='website'?'Website':defaultPlan?'Web app':'Compare'} <em>plans.</em></h2></div>${defaultPlan?'':'<div class="switch"><button data-plan="app" aria-pressed="true">Web apps</button><button data-plan="website" aria-pressed="false">Websites</button></div>'}</div>${defaultPlan?tiers(defaultPlan):tiers('app')+tiers('website').replace('data-tier','hidden data-tier')}<p>No setup fee. You supply text and images. We confirm the scope and quote before work begins. Hosting, domains, paid integrations and ongoing support are separate.${defaultPlan==='website'?'':' Native apps and app store publishing are quoted separately.'}</p></section>`
 }
 const discover=require('./discover.cjs')
-page('','Apps, Websites, Games & Managed IT','Watch Cricket Clash 2027 and Bike Kick, try our interactive app and website demos, and explore software and managed IT services.',
+page('','Apps, Websites, Games & Managed IT','Explore Cricket Clash 2027 and Bike Kick, try our interactive app and website demos, and explore software and managed IT services.',
  games.opening(exhibit,discover.hero)+games.gallery()+
  discover.tools(require('./operations.cjs'))+workshop+discover.trust+prices(),'games/studio')
 function leadPage(key,label,title,copy,action,alt){

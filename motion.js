@@ -6,24 +6,15 @@ const color={food:'22,107,255',travel:'37,232,217',auto:'255,102,36',estate:'116
 const still={travel:5.04,pizza:4.55,auto:5.47}
 function player(root,signal,preview=false,onScene,onPanel){
  const tool=root.dataset.tool==='demo'
- const device=n=>(n+1)%4<2?'phone':'laptop'
  const canvas=root.querySelector('canvas'),c=canvas.getContext('2d',{alpha:false})
  const media=matchMedia('(prefers-reduced-motion: reduce)')
  const frames=Object.fromEntries(Array.from(root.querySelectorAll('[data-layer]'),o=>[o.dataset.layer,o]))
  const posters=root.querySelector('.first'),cards=Array.from(root.querySelectorAll('[data-card]'))
  const keys=preview?[]:root.dataset.reel.split(' '),home=root.classList.contains('carousel')
- const hint=home?document.querySelector('[data-touch]'):null
  const dots=preview?[]:[...(home?document:root).querySelectorAll('[data-jump]')]
- // The homepage mode selector filters the existing scenes by device.
- const step=(dir=1)=>{
-   let n=index
-   for(let i=0;i<keys.length;i++){
-     n=(n+dir+keys.length)%keys.length
-     if(!home||!dots[n]?.hidden)return n
-   }
-   return index
- }
- let paused=false
+ const device=n=>dots[n].dataset.shell
+ const step=(dir=1)=>(index+dir+keys.length)%keys.length
+ const gaming=()=>home&&key==='games'
  const gpu=makeProjector(),view={gpu,x:0,y:0}
  let swiped=0,x=0,y=0,active=!preview,seen=true,id=0,dead=false,down,clock=home?.46:tool?2.38:.55,last=0,index=0,key=keys[0]
  let needed=[],loaded=false,waiting=0,failed=false,posterKey=''
@@ -31,7 +22,7 @@ function player(root,signal,preview=false,onScene,onPanel){
  const ready=k=>frames[k]?.complete&&frames[k].naturalWidth
  const phone=()=>!preview&&root.dataset.device==='phone'
  const quick=()=>home&&key==='food'
- const durationFor=()=>quick()?7.8:key==='travel'?7.18:duration+(phone()&&feature[key]?intro:0)
+ const durationFor=()=>gaming()?7:quick()?7.8:key==='travel'?7.18:duration+(phone()&&feature[key]?intro:0)
  // Keep the poster in the layout until the opaque canvas has painted a frame.
  // An incomplete or broken layer is never passed to drawImage.
  function poster(){
@@ -56,6 +47,11 @@ function player(root,signal,preview=false,onScene,onPanel){
  }
  function prepare(){
    failed=false;waiting=0
+   if(gaming()){
+     needed=[]
+     loaded=true
+     return
+   }
    needed=[bg[key],...(scenes[key]||[])]
    if(phone()){
      needed.push('plate')
@@ -65,12 +61,6 @@ function player(root,signal,preview=false,onScene,onPanel){
    if(!loaded||!c)poster()
  }
  const board=preview?null:interactive(root,cards,signal,name=>{
-   const open=name!=='home'
-   if(hint){
-     const label=phone()?'Try the app':open?'Back to site':'Open laptop menu'
-     hint.querySelector('span').textContent=label
-     hint.setAttribute('aria-label',label)
-   }
    onPanel?.(name,key)
  })
  function togglePanel(){
@@ -102,13 +92,20 @@ function player(root,signal,preview=false,onScene,onPanel){
    last=now
    if(!loaded)waiting+=dt
    // A stalled image must not halt the entire reel. User-selected cards stay put.
-   if(!paused&&!media.matches&&(loaded||failed||waiting>=3))clock+=dt
+   if(!media.matches&&(loaded||failed||waiting>=3))clock+=dt
    let length=durationFor()
-   const locked=!!down||board?.locked()||hint?.matches?.(':focus-visible')
+   const locked=!!down||board?.locked()
    if(clock>=length){
      clock%=length
      if(!tool&&!preview&&!locked)sync(step())
      length=durationFor()
+   }
+   if(gaming()){
+     const fade=locked||media.matches?1:Math.min(1,clock/.31,(length-clock)/.31)
+     root.style.opacity=String(fade)
+     dots[index].style.setProperty('--elapsed',media.matches?'1':String(clock/length))
+     if(!media.matches)id=requestAnimationFrame(draw)
+     return
    }
    const asPhone=phone(),notebook=!asPhone&&!preview
    if(notebook)board.fit()
@@ -150,7 +147,7 @@ function player(root,signal,preview=false,onScene,onPanel){
        if(dots[index])dots[index].style.setProperty('--elapsed',media.matches?'1':String(clock/length))
      }
    }
-   if(!paused&&!media.matches&&((loaded&&!failed)||(!tool&&!preview)))id=requestAnimationFrame(draw)
+   if(!media.matches&&((loaded&&!failed)||(!tool&&!preview)))id=requestAnimationFrame(draw)
  }
  function start(){
    if(id)cancelAnimationFrame(id)
@@ -165,11 +162,10 @@ function player(root,signal,preview=false,onScene,onPanel){
  }
  canvas.style.visibility='hidden'
  if(!preview)sync(0)
- if(hint)listen(hint,'click',togglePanel)
  canvas.hidden=false
  dots.forEach((el,i)=>listen(el,'click',()=>go(i)))
  listen(root,'pointermove',e=>{
-   if(media.matches)return
+   if(media.matches||gaming())return
    const bounds=canvas.getBoundingClientRect()
    x=Math.min(1,Math.max(-1,2*(e.clientX-bounds.left)/bounds.width-1))
    y=Math.min(1,Math.max(-1,2*(e.clientY-bounds.top)/bounds.height-1))
@@ -207,12 +203,11 @@ function player(root,signal,preview=false,onScene,onPanel){
  listen(window,'resize',start);listen(document,'visibilitychange',start);listen(media,'change',start)
  const io=window.IntersectionObserver?new IntersectionObserver(([e])=>{seen=e.isIntersecting;start()}):null
  const ro=window.ResizeObserver?new ResizeObserver(start):null
- io?.observe(canvas);ro?.observe(canvas)
+ // The canvas is hidden on the illustrated slide. Keep timing the visible stage.
+ io?.observe(home?root:canvas);ro?.observe(canvas)
  start()
  return {
   go,togglePanel,
-  pause(value){paused=value;start()},
-  show(value){active=value;start()},
   select(next,on=true){if(key!==next){key=next;clock=next==='pizza'?.1:1.44;prepare()}active=on;start()},
   dispose(){dead=true;start();io?.disconnect();ro?.disconnect();gpu.dispose()
     if(home){delete document.body.dataset.scene;document.body.style.removeProperty('--light')}}

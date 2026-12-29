@@ -7,7 +7,7 @@ const close=icon('<path d="m6 6 12 12M6 18 18 6"/>')
 const pointer=icon('<path d="M8.3 8.3 20 12.9l-4.6 2.3-2.3 4.9zM7 2v2.4M2 7h2.4M3.2 3.2 5 5M12 3l-1.4 1.7M3 12l1.8-1.5"/>')
 const arrow=icon('<path d="M5.5 18.5 18 6M6 6h12v12"/>')
 const escape=s=>s.replaceAll('&','&amp;')
-module.exports.hero=`<div class="hero-copy"><h1>We build <br>apps, websites <br><em>&amp; games.</em></h1><div class="hero-actions"><a href="@/contact/index.html" class="btn primary">Get a free quote ${arrow}</a><a href="#games" class="touch-demo explore-games">Explore games ${require('./games.cjs').down}</a><button class="touch-demo" type="button" data-touch hidden>${pointer}<span>Try the app</span></button></div></div>`
+module.exports.hero=`<div class="hero-copy"><h1>We build apps, websites <em>&amp; games.</em></h1><div class="hero-actions"><a href="@/contact/index.html" class="btn primary">Get a free quote ${arrow}</a></div></div>`
 function card(kind){
  const phone=kind==='phone',name=phone?'Mobile apps':'Websites',path=phone?'mobile-apps':'websites'
  const data=phone?[['retail','Shop','Choose a shoe size'],['food','Café','Order a coffee'],['fitness','Fitness','Reserve a class']]:[['estate','Homes','Browse listings'],['auto','Cars','Compare services'],['pizza','Pizza','Open the menu']]

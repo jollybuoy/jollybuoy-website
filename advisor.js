@@ -72,7 +72,7 @@ console.log(formatPrice(9900));`]
      delete state.level
      state.kind=''
      state.topic='games'
-     return result('Watch a six in Cricket Clash 2027 or take a look at the street races in Bike Kick. For a custom game quote, tell us what players do and which devices you want to support.',[],{links:[{label:'Watch gameplay',page:'products',games:true},quoteLink('game','game development')]})
+     return result('Our games include Cricket Clash 2027 and Bike Kick, a motorcycle racing game. For a custom game quote, tell us what players do and which devices you want to support.',[],{links:[{label:'Explore our games',page:'products',games:true},quoteLink('game','game development')]})
    }
    if(plain==='Get a quote'||yes(/^new (quote|estimate)$/)){state.kind='';state.topic='plan';delete state.level;return result('What would you like a price for? I’ll use our one-time starting prices in Canadian dollars.',choices)}
    if(plain==='Change plan'&&kind)return result('Which features do you need?',needs[kind])
