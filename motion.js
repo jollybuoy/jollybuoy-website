@@ -11,8 +11,8 @@ function player(root,signal,preview=false,onScene,onPanel){
  const frames=Object.fromEntries(Array.from(root.querySelectorAll('[data-layer]'),o=>[o.dataset.layer,o]))
  const posters=root.querySelector('.first'),cards=Array.from(root.querySelectorAll('[data-card]'))
  const keys=preview?[]:root.dataset.reel.split(' '),home=root.classList.contains('carousel')
- // Run the full animation in 70% of its original time on the homepage only.
- const playbackRate=home?1/0.7:1
+ // Two successive 30% duration cuts keep the full homepage animations at 49% of the original runtime.
+ const playbackRate=home?1/0.49:1
  const dots=preview?[]:[...(home?document:root).querySelectorAll('[data-jump]')]
  const device=n=>dots[n].dataset.shell
  const step=(dir=1)=>(index+dir+keys.length)%keys.length
