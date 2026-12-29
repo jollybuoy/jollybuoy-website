@@ -11,6 +11,8 @@ function player(root,signal,preview=false,onScene,onPanel){
  const frames=Object.fromEntries(Array.from(root.querySelectorAll('[data-layer]'),o=>[o.dataset.layer,o]))
  const posters=root.querySelector('.first'),cards=Array.from(root.querySelectorAll('[data-card]'))
  const keys=preview?[]:root.dataset.reel.split(' '),home=root.classList.contains('carousel')
+ // Run the full animation in 70% of its original time on the homepage only.
+ const playbackRate=home?1/0.7:1
  const dots=preview?[]:[...(home?document:root).querySelectorAll('[data-jump]')]
  const device=n=>dots[n].dataset.shell
  const step=(dir=1)=>(index+dir+keys.length)%keys.length
@@ -92,7 +94,7 @@ function player(root,signal,preview=false,onScene,onPanel){
    last=now
    if(!loaded)waiting+=dt
    // A stalled image must not halt the entire reel. User-selected cards stay put.
-   if(!media.matches&&(loaded||failed||waiting>=3))clock+=dt
+   if(!media.matches&&(loaded||failed||waiting>=3))clock+=dt*playbackRate
    let length=durationFor()
    const locked=!!down||board?.locked()
    if(clock>=length){
@@ -120,7 +122,7 @@ function player(root,signal,preview=false,onScene,onPanel){
      const t=media.matches?(still[key]||4.28):clock
      const f=1-Math.exp(-dt*7)
      view.x+=(x-view.x)*f;view.y+=(y-view.y)*f
-     // Only shorten the opening café. Give the laptop a turn after seven seconds.
+     // Fit the full café animation into its shorter scene.
      const phase=quick()&&!media.matches?t*1.44:t
      try{(asPhone?drawPhone:drawCinema)(c,frames,key,phase,W,H,view)}
      catch(err){
