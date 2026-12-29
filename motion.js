@@ -9,8 +9,11 @@ function player(root,signal,preview=false,onScene,onPanel){
  const canvas=root.querySelector('canvas'),c=canvas.getContext('2d',{alpha:false})
  const media=matchMedia('(prefers-reduced-motion: reduce)')
  const frames=Object.fromEntries(Array.from(root.querySelectorAll('[data-layer]'),o=>[o.dataset.layer,o]))
- const posters=root.querySelector('.first'),cards=Array.from(root.querySelectorAll('[data-card]'))
+ const posters=root.querySelector('.first')
+ // Artwork sits outside the device frame, so its DOM position differs from playback order.
+ const byKey=new Map(Array.from(root.querySelectorAll('[data-card]'),el=>[el.dataset.card,el]))
  const keys=preview?[]:root.dataset.reel.split(' '),home=root.classList.contains('carousel')
+ const cards=keys.map(key=>byKey.get(key))
  // Two successive 30% duration cuts keep the full homepage animations at 49% of the original runtime.
  const playbackRate=home?1/0.49:1
  const dots=preview?[]:[...(home?document:root).querySelectorAll('[data-jump]')]

@@ -14,7 +14,7 @@ const titles = [
 ]
 const svg=(shape)=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${shape}</svg>`
 const arrow=svg('<path d="M5 19 18 6M6 6h12v12"/>')
-const artwork=`<div class="world" data-card="games">
+const artwork=`<div class="world" data-card="games" hidden>
        <div class="world-art">
         <img src="@/assets/games/studio.webp" width="1402" height="1122" fetchpriority="high" alt="Cricket Clash 2027 and Bike Kick spring from a phone under stadium lights">
         <svg viewBox="0 0 1402 1122" aria-hidden="true" class="world-fx">
