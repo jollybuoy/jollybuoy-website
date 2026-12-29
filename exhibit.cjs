@@ -28,7 +28,7 @@ function jumpRow(list){
  return '<div class="filmstrip" role="group" aria-label="Select a scene">'+dots+'</div>'
 }
 function showcase(){
- const dots=sequence.map((s,i)=>`<button type="button" data-jump="${i}" aria-pressed="${!i}" title="${catalog[s][0]} · ${device(i)}" aria-label="Show ${catalog[s][0]} on a ${device(i)}"><i></i></button>`).join('')
+ const dots=sequence.map((s,i)=>`<button type="button" data-jump="${i}" data-shell="${device(i)}" aria-pressed="${!i}" title="${catalog[s][0]} · ${device(i)}" aria-label="Show ${catalog[s][0]} on a ${device(i)}"><i></i></button>`).join('')
  return markup(sequence,'carousel')+'<div class="filmstrip" role="group" aria-label="Select a scene">'+dots+'</div>'
 }
 function live(){

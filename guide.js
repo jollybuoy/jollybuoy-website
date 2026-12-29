@@ -20,6 +20,7 @@ function destination(opt,inline,current,preset){
       }
       return page+'#sample'+(args.toString()?'?'+args:'')
     }
+    if(opt.games)return page+'#games'
     if(opt.workflow)return page+'#workflow'
     if(!opt.kind)return page
     const args=new URLSearchParams({project:opt.kind,service:opt.service})

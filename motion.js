@@ -14,6 +14,16 @@ function player(root,signal,preview=false,onScene,onPanel){
  const keys=preview?[]:root.dataset.reel.split(' '),home=root.classList.contains('carousel')
  const hint=home?document.querySelector('[data-touch]'):null
  const dots=preview?[]:[...(home?document:root).querySelectorAll('[data-jump]')]
+ // The homepage mode selector filters the existing scenes by device.
+ const step=(dir=1)=>{
+   let n=index
+   for(let i=0;i<keys.length;i++){
+     n=(n+dir+keys.length)%keys.length
+     if(!home||!dots[n]?.hidden)return n
+   }
+   return index
+ }
+ let paused=false
  const gpu=makeProjector(),view={gpu,x:0,y:0}
  let swiped=0,x=0,y=0,active=!preview,seen=true,id=0,dead=false,down,clock=home?.46:tool?2.38:.55,last=0,index=0,key=keys[0]
  let needed=[],loaded=false,waiting=0,failed=false,posterKey=''
@@ -92,12 +102,12 @@ function player(root,signal,preview=false,onScene,onPanel){
    last=now
    if(!loaded)waiting+=dt
    // A stalled image must not halt the entire reel. User-selected cards stay put.
-   if(!media.matches&&(loaded||failed||waiting>=3))clock+=dt
+   if(!paused&&!media.matches&&(loaded||failed||waiting>=3))clock+=dt
    let length=durationFor()
    const locked=!!down||board?.locked()||hint?.matches?.(':focus-visible')
    if(clock>=length){
      clock%=length
-     if(!tool&&!preview&&!locked)sync((index+1)%keys.length)
+     if(!tool&&!preview&&!locked)sync(step())
      length=durationFor()
    }
    const asPhone=phone(),notebook=!asPhone&&!preview
@@ -132,15 +142,15 @@ function player(root,signal,preview=false,onScene,onPanel){
        if(posters&&!posters.hidden)posters.hidden=true
        if(home){
          const toDevice=device
-         const out=toDevice(index)!==toDevice((index+1)%keys.length)?(length-t)/.31:1
-         const enter=toDevice(index)!==toDevice((index+keys.length-1)%keys.length)?t/.31:1
+         const out=toDevice(index)!==toDevice(step())?(length-t)/.31:1
+         const enter=toDevice(index)!==toDevice(step(-1))?t/.31:1
          const alpha=String(locked?1:Math.min(1,out,enter))
          if(root.style.opacity!==alpha)root.style.opacity=alpha
        }
        if(dots[index])dots[index].style.setProperty('--elapsed',media.matches?'1':String(clock/length))
      }
    }
-   if(!media.matches&&((loaded&&!failed)||(!tool&&!preview)))id=requestAnimationFrame(draw)
+   if(!paused&&!media.matches&&((loaded&&!failed)||(!tool&&!preview)))id=requestAnimationFrame(draw)
  }
  function start(){
    if(id)cancelAnimationFrame(id)
@@ -182,7 +192,7 @@ function player(root,signal,preview=false,onScene,onPanel){
      const start=down;down=null
      if(!start?.swipe||start.id!==e.pointerId)return
      const dx=e.clientX-start.x,dy=e.clientY-start.y
-     if(Math.abs(dx)>Math.max(47,Math.abs(dy)*1.35)){swiped=Date.now();go(index+(dx<0?1:-1))}
+     if(Math.abs(dx)>Math.max(47,Math.abs(dy)*1.35)){swiped=Date.now();go(step(dx<0?1:-1))}
    })
  }
  for(const [name,el] of Object.entries(frames))if(!el.complete){
@@ -201,6 +211,8 @@ function player(root,signal,preview=false,onScene,onPanel){
  start()
  return {
   go,togglePanel,
+  pause(value){paused=value;start()},
+  show(value){active=value;start()},
   select(next,on=true){if(key!==next){key=next;clock=next==='pizza'?.1:1.44;prepare()}active=on;start()},
   dispose(){dead=true;start();io?.disconnect();ro?.disconnect();gpu.dispose()
     if(home){delete document.body.dataset.scene;document.body.style.removeProperty('--light')}}
