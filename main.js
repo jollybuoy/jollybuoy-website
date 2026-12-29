@@ -1,3 +1,4 @@
+import {mountGames} from './games.js'
 import {mountDemos} from './discover.js'
 import {bindQuote} from './quote.js'
 import {guide,applyHere} from './guide.js'
@@ -26,7 +27,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.co
 const widget=one('.guide')
 const clearGuide=widget?guide(widget,scopeEvents.signal):null
 const stage=one('.portal, .cinema'),builder=one('.builder'),wf=one('.workflow')
-const teardown=stage?cinema(stage,scopeEvents.signal):null
+const hero=one('.studio-opening')
+const teardown=stage&&!hero?cinema(stage,scopeEvents.signal):null
+mountGames(hero,scopeEvents.signal)
 const demos=mountDemos(scopeEvents.signal)
 const cleanup=wf?workflow(wf):null
 const q=new URLSearchParams(location.hash.split('?')[1]||location.search||'')
@@ -94,7 +97,7 @@ if(form){
        autoName=business.value=args.get('business').slice(0,110)
        business.setCustomValidity('')
      }
-     if(['app','both','website','software','it','other'].includes(project))kind.value=project
+     if(['app','both','website','software','it','game','other'].includes(project))kind.value=project
      if(!args.has('service'))return
      const options=['I’m interested in '+args.get('service').slice(0,140)+'.']
      if(args.has('headline'))options.push('Headline — '+args.get('headline').slice(0,48))
