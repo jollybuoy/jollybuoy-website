@@ -123,7 +123,7 @@ body[data-page=home] .studio-opening .hero-copy h1{
  .game-cover:hover img{scale:1.055}
  .game-cover:hover .clip-link{border-color:#e6f4ffbc;background:#122341be}
 }
-@media(max-width:810px){
+@media(max-width:810px),(min-width:811px) and (max-width:930px) and (orientation:portrait){
  body[data-page=home] .studio-opening{
    --area:clamp(298px,min(81vw,calc(100svh - 360px)),590px);
    min-height:auto;padding:16px 0 clamp(44px,7vw,64px)
@@ -178,4 +178,19 @@ body[data-page=home] .studio-opening .hero-copy h1{
  html{scroll-behavior:auto}
  .world-art,.world-fx *,.game-cover,.game-cover img,.clip-link i{transform:none!important;scale:none!important;animation:none!important;transition:none!important}
  .world-fx,.studio-controls [data-freeze]{display:none}
+}
+
+/* Give the gallery controls their own space on compact screens. While the
+   opening is visible, the closed chat button sits next to the menu. Its
+   conversation panel keeps the site's normal fixed placement. */
+@media(max-width:1239px){
+ body[data-page=home] .summon span{display:none}
+ body[data-page=home] .summon{width:46px;min-height:46px;padding:0}
+}
+@media(max-width:930px){
+ body[data-page=home]:has(.studio-opening:not(.off-stage)) .guide:has(.summon:not([hidden])){
+  position:absolute;top:calc(var(--bar) / 2 - 22px);bottom:auto;right:calc(var(--gutter) + 54px)
+ }
+ body[data-page=home] .summon{width:44px;min-height:44px}
+ body[data-page=home] .summon svg{width:22px;height:22px}
 }
