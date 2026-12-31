@@ -11,3 +11,5 @@ execFileSync(process.env.ESBUILD_BINARY_PATH||'esbuild',['main.js','--bundle','-
 const {handset,notebook}=require('./edge.cjs')
 const lightCSS=fs.readFileSync('seamless.css','utf8').replace('PHONE_MASK',handset).replace('LAPTOP_MASK',notebook)
 fs.appendFileSync('dist/style.css','\n'+lightCSS+'\n'+fs.readFileSync('games.css','utf8'))
+
+require('./callowan-preview.cjs')
